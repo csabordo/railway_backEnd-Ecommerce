@@ -6,24 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up()
-{
-    Schema::create('order_items', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
-        $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
-        $table->integer('quantity')->default(1);
-        $table->decimal('price_at_purchase', 10, 2);
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        Schema::create('order_items', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('order_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_id')->constrained()->onDelete('cascade');
+            $table->integer('quantity');
+            $table->decimal('price_at_purchase', 10, 2);
+            $table->timestamps();
+        });
+    }
 
-public function down()
-{
-    Schema::dropIfExists('order_items');
-}
-
+    public function down(): void
+    {
+        Schema::dropIfExists('order_items');
+    }
 };

@@ -10,16 +10,23 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'customer_name',
-        'customer_email',
-        'customer_phone',
-        'customer_address',
-        'total_amount',
-        'status',
-    ];
+    'user_id',
+    'customer_name',
+    'customer_email',
+    'customer_phone',
+    'customer_address',
+    'total_amount',
+    'status',
+];
+
 
     public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
     }
+
+    public function user()
+{
+    return $this->belongsTo(User::class);
+}
 }

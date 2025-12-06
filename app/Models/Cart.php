@@ -17,9 +17,11 @@ class Cart extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'user_id',
-        'session_id',
-    ];
+    'user_id',
+    'product_id',
+    'quantity',
+    'price', // This MUST be present
+];
 
     /**
      * Define the relationship: A Cart has many Cart Items.

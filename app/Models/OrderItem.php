@@ -10,19 +10,19 @@ class OrderItem extends Model
     use HasFactory;
 
     protected $fillable = [
-        'product_id',
         'order_id',
+        'product_id',
         'quantity',
-        'price_at_purchase'
+        'price_at_purchase',
     ];
-
-    public function product()
-    {
-        return $this->belongsTo(Product::class);
-    }
 
     public function order()
     {
         return $this->belongsTo(Order::class);
+    }
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
     }
 }
