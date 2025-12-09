@@ -9,20 +9,19 @@ class Product extends Model
 {
     use HasFactory;
 
-    protected $table = 'products';
+   protected $fillable = [
+    'name',
+    'description',
+    'price',
+    'image',
+    'inStock', // matches your DB
+];
 
-    protected $fillable = [
-        'name',
-        'description',
-        'price',
-        'image',
-        'inStock',
-    ];
+protected $casts = [
+    'price' => 'decimal:2',
+    'inStock' => 'boolean',
+];
 
-    protected $casts = [
-        'price' => 'decimal:2',
-        'inStock' => 'boolean', // fixed: your table does NOT use "stock"
-    ];
 
     /**
      * A product can appear in many cart items.
